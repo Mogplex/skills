@@ -58,7 +58,7 @@ Add to `opencode.json`:
 Then run `opencode mcp auth mogplex`.
 
 ### Personal Access Token (PAT) Fallback
-For clients or headless environments without OAuth 2.1 support, issue a PAT (`mog_...`) in **Settings → Mogplex Keys** (`https://mogplex.com/settings/api-keys`) and pass it as a bearer header:
+For clients or headless environments without OAuth 2.1 support, issue a PAT (`mog_...`) in **Settings → Mogplex Keys** (`https://mogplex.com/settings/mogplex-keys`) and pass it as a bearer header:
 
 ```json
 {

@@ -23,7 +23,7 @@ env | grep -E '^(MOGPLEX|ANTHROPIC|OPENAI|GOOGLE_GENERATIVE_AI|GROQ|MISTRAL|DEEP
 | --- | --- |
 | Login screen appears on every launch | No `MOGPLEX_API_KEY` and nothing stored in `~/.mogplex/auth.json`. Sign in via browser OAuth (`[Enter]`) or paste a PAT (`[k]`). |
 | Cloud command exits `64` | Missing or expired/revoked `MOGPLEX_API_KEY` or OAuth token. Set a valid PAT or re-authenticate via `/login`. |
-| `mogplex run` or `wire create` exits `65` | PAT lacks `write` scope or is restricted to **Automations only**. Issue a **Full access** key with `read` + `write` at `https://mogplex.com/settings/api-keys`. |
+| `mogplex run` or `wire create` exits `65` | PAT lacks `write` scope or is restricted to **Automations only**. Issue a **Full access** key with `read` + `write` at `https://mogplex.com/settings/mogplex-keys`. |
 | Signed in, but prompts report no model access | Check enabled models and plan access at `https://docs.mogplex.com/web/models` and `https://mogplex.com/settings`. |
 | Unexpected model/provider after `/login` | A direct provider env var (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, etc.) is overriding Mogplex gateway routing. Unset it and relaunch. |
 | Switch accounts | Run `/logout` in the composer (or `mogplex --logout`), confirm `MOGPLEX_API_KEY` is unset, then `/login`. |

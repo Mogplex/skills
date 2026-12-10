@@ -31,7 +31,7 @@ If missing, direct the user to install it (macOS/Linux: `curl -fsSL https://mogp
 ## Authentication Rules & Gotchas
 
 - **There is no `mogplex login` or `mogplex login status` subcommand.**
-- For headless / CI / agent runs, set `MOGPLEX_API_KEY="mog_..."` (created in **Settings → Mogplex Keys** at `https://mogplex.com/settings/api-keys`). Starting cloud runs requires a **Full access** key with `write` scope; an **Automations only** key fails with exit `65` (`403 AUTOMATION_REQUIRED`).
+- For headless / CI / agent runs, set `MOGPLEX_API_KEY="mog_..."` (created in **Settings → Mogplex Keys** at `https://mogplex.com/settings/mogplex-keys`). Starting cloud runs requires a **Full access** key with `write` scope; an **Automations only** key fails with exit `65` (`403 AUTOMATION_REQUIRED`).
 - For interactive use, tell the user to run `mogplex` (or type `/login` in the cockpit) to complete browser OAuth or paste an API key.
 - **Auth gate gotcha:** Both bare `mogplex` and `mogplex -p` require Mogplex auth (`MOGPLEX_API_KEY` or `~/.mogplex/auth.json`). Setting only `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` will fail with exit `1`. However, once signed in to Mogplex, direct provider env vars take precedence over Mogplex gateway routing and can silently route calls away from the user's Mogplex account.
 - **Hard rules:** Never read or edit `~/.mogplex/auth.json`, never echo raw keys, and never write keys into shell rc files on the user's behalf.
