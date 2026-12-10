@@ -1,0 +1,51 @@
+{
+  "name": "mogplex-skills",
+  "owner": {
+    "name": "Mogplex",
+    "email": "support@mogplex.com"
+  },
+  "metadata": {
+    "description": "Official Agent Skills for the Mogplex CLI, hosted MCP server, and HTTP REST API.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "mogplex",
+      "description": "Complete Mogplex Agent Skills bundle covering the Mogplex CLI, hosted MCP server, and HTTP REST API.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/mogplex-cli",
+        "./skills/mogplex-mcp",
+        "./skills/mogplex-api"
+      ]
+    },
+    {
+      "name": "mogplex-cli",
+      "description": "Operate the Mogplex CLI headlessly (prompt mode and cloud subcommands) and guide users through the interactive cockpit.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/mogplex-cli"
+      ]
+    },
+    {
+      "name": "mogplex-mcp",
+      "description": "Connect to and operate the hosted Mogplex MCP server across repos, sandboxes, automations, skills, and agent runs.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/mogplex-mcp"
+      ]
+    },
+    {
+      "name": "mogplex-api",
+      "description": "Integrate with the Mogplex v1 HTTP REST API, SSE event streams, run artifacts, and signed Flow and Agent webhooks.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/mogplex-api"
+      ]
+    }
+  ]
+}
