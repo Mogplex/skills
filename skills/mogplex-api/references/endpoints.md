@@ -1,7 +1,7 @@
 # Mogplex v1 HTTP REST API — Complete Endpoint Reference
 
 Base URL: `https://mogplex.com/api/v1/mogplex`
-Auth header: `Authorization: Bearer <PAT or OAuth token>`
+Auth header: `Authorization: Bearer mog_...` (PAT for REST routes; OAuth 2.1 or PAT for `POST /mcp`)
 Envelope: `{ "ok": true, "data": ... }` (except `GET /runs/{runId}/events/stream` which returns `text/event-stream`, and `POST /mcp` which returns JSON-RPC 2.0).
 
 ---

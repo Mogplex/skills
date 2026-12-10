@@ -22,7 +22,7 @@ https://mogplex.com/api/v1/mogplex
 
 ## Authentication, Scopes & Key Access
 
-Send `Authorization: Bearer <token>` on every `/api/v1/mogplex/*` request (there is no `X-API-Key` header). Both **Personal Access Tokens** (`mog_...`, created in **Settings → Mogplex Keys** at `https://mogplex.com/settings/mogplex-keys`) and **OAuth 2.1 bearer tokens** are accepted across all v1 REST routes.
+Send `Authorization: Bearer mog_...` on every `/api/v1/mogplex/*` request (there is no `X-API-Key` header). Create **Personal Access Tokens** (`mog_...`) in **Settings → Mogplex Keys** (`https://mogplex.com/settings/mogplex-keys`). (OAuth 2.1 bearer tokens are issued for the hosted MCP server at `/api/v1/mogplex/mcp` and bound to that MCP resource audience.)
 
 - **Scopes:** `read` and `write`.
 - **Key access boundary:**
