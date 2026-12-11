@@ -51,7 +51,7 @@ Envelope: `{ "ok": true, "data": ... }` (except `GET /runs/{runId}/events/stream
 | `PUT` | `/automations/{automationId}` | `write` | Full | `200` | `{ name?, description?, notes?, installationId?, graph? }` | `{ automation: Automation }` |
 | `DELETE` | `/automations/{automationId}` | `write` | Full | `200` | — | `{ deleted: true, automationId, name }` (`409` if active runs or agent-managed) |
 | `POST` | `/automations/{automationId}/publish` | `write` | Full | `200` | — | `{ automation: Automation }` |
-| `PUT` | `/automations/{automationId}/model` | `write` | Full | `200` | `{ nodeId, modelId: string \| null, reasoningEffortOverride?: ReasoningEffort \| null, publish? }` | `{ automation: Automation }` |
+| `PUT` | `/automations/{automationId}/model` | `write` | Full | `200` | `{ nodeId, modelId: string \| null, reasoningEffortOverride?: ReasoningEffort \| null, publish? }` *(always resend `modelId` — sending `null` clears the model override; omit `reasoningEffortOverride` to leave unchanged, or pass `null` to clear)* | `{ automation: Automation }` |
 | `POST` | `/automations/{automationId}/test` | `write` | Full | `202` | **Header `Idempotency-Key`**; `{ repoId, input? }` | `{ run: TriggerRunResult & { test: true, message } }` (real billed draft run) |
 | `POST` | `/automations/{automationId}/trigger` | `write` | Any (`api` start event for `automations` keys) | `202` | **Header `Idempotency-Key`**; `{ repoId, input? }` | `{ run: { automationId, versionId, versionNumber, jobRunId, workingBranch, outcome, reason, replayed, started, status, runtime } }` |
 | `GET` | `/automations/{automationId}/runs` | `read` | Any | `200` | `?limit=1..50` (def 20) | `{ runs: FlowRunRecord[] }` |
@@ -78,7 +78,7 @@ Envelope: `{ "ok": true, "data": ... }` (except `GET /runs/{runId}/events/stream
 - `harness`: `"mogplex" | "codex" | "claude-code"` (defaults to agent's harness if `agentId` is set, else `"codex"`).
 - `mode`: `"SAFE" | "AUTO" | "YOLO"` (Codex / Claude Code only; default `"AUTO"`).
 - `delivery`: `"pr" | "branch" | "commit"`.
-- `reasoningEffort`: `"none" | "minimal" | "low" | "medium" | "high" | "xhigh" | null` (defaults to `"medium"` on models with `reasoning.supported: true`; snapped to closest supported level when needed; omitted on models without configurable thinking controls).
+- `reasoningEffort`: `"none" | "minimal" | "low" | "medium" | "high" | "xhigh" | null` (invalid strings return `400 BAD_REQUEST`; omitted or `null` inherits agent default → account default → `"medium"`). Unsupported levels are not rejected: non-`none` levels round down to the nearest supported lower non-`none` level (or nearest higher if none lower), `none` snaps to the lowest supported level, and non-thinking models silently ignore/omit thinking parameters. `RunDetail` does not echo a separate snapped effort field; inspect `GET /models` (`reasoning.efforts`) beforehand if exact supported levels matter.
 - `RunDetail.status`: `"pending" | "streaming" | "awaiting_input" | "success" | "failed" | "cancelled"`.
 
 ---

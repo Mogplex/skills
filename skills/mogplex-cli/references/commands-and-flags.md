@@ -14,7 +14,7 @@ Complete reference for the `mogplex` binary (`v0.5.6`). All flags accept `--flag
 | `-c`, `--continue` | — | — | Resume newest saved session started in current `cwd` (mutually exclusive with `--resume`). |
 | `-r`, `--resume` | — | `<sessionId>` | Resume specific saved session ID (mutually exclusive with `--continue`). |
 | `-m`, `--model` | — | `<modelId>` | Override model for this launch (validated offline against disk catalog when fresh). |
-| `--effort` | `--thinking`, `--reasoning-effort` | `<level>` | Override thinking effort (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, or aliases `off`, `instant`, `max`, `default`). Defaults to `medium` on thinking-capable models. |
+| `--effort` | `--thinking`, `--reasoning-effort` | `<level>` | *(CLI v0.5.6+)* Override thinking effort (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, or value aliases `off` → `none`, `instant` → `minimal`, `max` → `xhigh`, `default` → `medium`). Invalid values exit `2`. Inherits `config.toml` / account default (falls back to `medium`); silently ignored on models without thinking controls. |
 | `-p`, `--prompt` | — | `"<task>"` | Run one local prompt headlessly and exit. Use `--prompt=--text` if the prompt starts with a flag name. |
 | `--stdin` | — | *(bool)* | Requires `-p` (else exit `2`). Appends piped stdin to the prompt. |
 | `--json` | — | *(bool)* | Requires `-p` (else exit `2`). Emits a single JSON result object to stdout and suppresses progress lines on stderr. |
@@ -66,7 +66,7 @@ mogplex run --repo <id> [options] [--] <prompt...>
 | --- | --- | --- | --- | --- |
 | `--repo` | `--repo-id` | `<id>` | Yes | Repository UUID from `mogplex repos list` |
 | `--harness` | — | `codex` \| `claude-code` \| `mogplex` | No | Agent harness (`-h` is always `--help`, not `--harness`) |
-| `--effort` | `--thinking`, `--reasoning-effort` | `<level>` | No | Thinking effort (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`; defaults to `medium` when supported) |
+| `--effort` | `--thinking`, `--reasoning-effort` | `<level>` | No | *(CLI v0.5.6+)* Thinking effort (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, or aliases `off` → `none`, `instant` → `minimal`, `max` → `xhigh`, `default` → `medium`). Invalid values exit `2`; omitted inherits agent → account default → `medium`; ignored on models without thinking controls. |
 | `--base-branch` | `--base` | `<branch>` | No | Base branch to branch from |
 | `--branch` | `--working-branch` | `<branch>` | No | Target working branch |
 | `--create-branch` | — | *(bool)* | No | Create the working branch |
@@ -150,7 +150,7 @@ Lists existing Flow automations.
 | --- | --- | --- |
 | `0` | All | Success (note: `runs events --follow` returns `0` even if run `failed` or `cancelled`) |
 | `1` | All | Runtime error, failed/cancelled `-p` run, missing auth in `-p`, `--follow` timeout, or deferred `sandboxes stop` |
-| `2` | All | Usage/argument parse error, unknown subcommand/flag, unknown `--model`, `--publish` without `--agent` |
+| `2` | All | Usage/argument parse error, unknown subcommand/flag, unknown `--model`, invalid `--effort` level, `--publish` without `--agent` |
 | `64` | Cloud | Unauthorized (missing credential or HTTP 401) |
 | `65` | Cloud | Forbidden (HTTP 403 — missing PAT scope or Automations-only restriction) |
 | `69` | Cloud | Service unavailable (HTTP 503) |

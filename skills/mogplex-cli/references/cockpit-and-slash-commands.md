@@ -28,7 +28,7 @@ Slash commands execute **only inside the interactive TUI composer** (launched by
 | Intent | Command | Notes |
 | --- | --- | --- |
 | Switch model | `/model` | Opens Model Picker drawer (`[thinking]` tags thinking-capable models; press `e` to cycle effort) |
-| Adjust thinking effort | `/effort [level]` (alias `/thinking`) | Show or set thinking effort (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`; aliases `off`, `instant`, `max`, `default`). Defaults to `medium` when supported and persists `model_reasoning_effort` to `~/.mogplex/config.toml`. |
+| Adjust thinking effort | `/effort [level]` (alias `/thinking`) | *(CLI v0.5.6+)* Show or set thinking effort (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, or value aliases `off` → `none`, `instant` → `minimal`, `max` → `xhigh`, `default` → `medium`). Persists `model_reasoning_effort` to user-level `~/.mogplex/config.toml` (a project `./.mogplex/config.toml` value overrides it on later launches). |
 | Open permissions picker | `/permissions` | Interactive mode selection |
 | Set permission mode | `/permissions <mode> [global]` | Modes: `regular` (`default`), `yolo` (`bypass-permissions`), `plan` (`plan-only`, session-only — `plan global` rejected), `accept-edits`. Press `Shift+Tab` in composer to cycle Regular, Yolo, Plan. |
 | Open in-app login screen | `/login` | `[Enter]` browser OAuth, `[k]` paste API key, `[q]` quit |
