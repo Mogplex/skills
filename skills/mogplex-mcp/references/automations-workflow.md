@@ -33,7 +33,7 @@ mogplex_list_repos + mogplex_list_agents
 ### Agent Binding & Model Overrides
 - Bind agent nodes to an owned agent UUID or a built-in `preset:<NAME>` ID returned by `mogplex_list_agents`.
 - Do not override `modelId` unnecessarily — leave it unset to inherit the agent's default unless the user specifically asks for a different model.
-- To update a single node's model on an existing automation without rewriting the whole graph, call `mogplex_set_automation_model` (`automationId`, `nodeId`, `modelId` or `null` to clear, optional `publish: true`).
+- To update a single node's model or thinking effort on an existing automation without rewriting the whole graph, call `mogplex_set_automation_model` (`automationId`, `nodeId`, `modelId` or `null` to clear, optional `reasoningEffortOverride` in `none|minimal|low|medium|high|xhigh|null`, optional `publish: true`). Note that `modelId` is always required and overwrites the node's model override (resend the node's current `modelOverride` for effort-only updates, or `null` if it inherits the agent's model); omit `reasoningEffortOverride` to leave it untouched or pass `null` to clear the effort override.
 
 ---
 

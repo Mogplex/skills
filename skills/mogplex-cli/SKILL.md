@@ -12,10 +12,10 @@ metadata:
 The `mogplex` CLI is a single native binary with **two distinct operating surfaces**:
 
 1. **Headless automation (you CAN run directly):**
-   - Local one-shot prompt mode: `mogplex -p "<task>" [--stdin] [--json] [--resume <id> | --continue] [-m <model>]`
+   - Local one-shot prompt mode: `mogplex -p "<task>" [--stdin] [--json] [--resume <id> | --continue] [-m <model>] [--effort <level>]`
    - Cloud subcommands: `mogplex repos`, `mogplex run`, `mogplex runs`, `mogplex sandboxes`, `mogplex wire`
 2. **Interactive TUI cockpit (you CANNOT drive):**
-   - Bare `mogplex` opens an OpenTUI cockpit driven by slash commands (`/run`, `/model`, `/permissions`, `/mcp`, `/login`, etc.) and drawers. Never attempt to drive the TUI from a script or subshell; instead advise the user on which command to type.
+   - Bare `mogplex` opens an OpenTUI cockpit driven by slash commands (`/run`, `/model`, `/effort`, `/permissions`, `/mcp`, `/login`, etc.) and drawers. Never attempt to drive the TUI from a script or subshell; instead advise the user on which command to type.
 
 ## Preflight
 
@@ -107,7 +107,7 @@ Critical cloud subcommand gotchas:
 - You **can** help author `<repo>/AGENTS.md` (durable repo guidance) and `<repo>/agent.json` (`model`, `system_prompt_suffix`, `disabled_tools`, `extra_slash_dirs`, `personality`).
 - Confirm with the user before editing anything under `~/.mogplex/`.
 - **Permissions pitfall (`allow > ask > deny`):** The most permissive matching rule across mode defaults, global `~/.mogplex/permissions.json`, and project `~/.mogplex/projects/<repo-slug>/permissions.json` wins. A project `deny` rule cannot tighten a global or mode-default `allow`.
-- When the user wants an interactive cockpit action (switching models, approving tool calls, inspecting diffs/cost/memory, or logging in), give them the exact slash command to type in the composer (`/model`, `/permissions regular|yolo|plan|accept-edits`, `/mcp`, `/diff`, `/cost`, `/history`, `/export`, `/login`, `/logout`, `/kill`, `/quit`).
+- When the user wants an interactive cockpit action (switching models, adjusting thinking effort, approving tool calls, inspecting diffs/cost/memory, or logging in), give them the exact slash command to type in the composer (`/model`, `/effort [level]`, `/permissions regular|yolo|plan|accept-edits`, `/mcp`, `/diff`, `/cost`, `/history`, `/export`, `/login`, `/logout`, `/kill`, `/quit`).
 
 ## Detailed References
 

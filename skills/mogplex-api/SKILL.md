@@ -69,6 +69,7 @@ curl -N https://mogplex.com/api/v1/mogplex/runs/<runId>/events/stream \
 - SSE emits `: connected`, `event: run`, then `id: <eventId>` / `event: <type>` / `data: <JSON>` until a terminal event (`finished`, `failed`, `cancelled`).
 - Poll fallback: `GET /runs/{runId}` and `GET /runs/{runId}/events?limit=100` (oldest-first, redacted).
 - Statuses: `pending`, `streaming`, `awaiting_input`, `success`, `failed`, `cancelled`.
+- Thinking effort: pass optional `"reasoningEffort": "none" | "minimal" | "low" | "medium" | "high" | "xhigh" | null` on `POST /runs` (inherits agent default → account default → `"medium"` on thinking-capable models; inspect `GET /models` → `reasoning: { supported, efforts, defaultEffort }`).
 
 ### 2. Read Structured Artifacts (`.mogplex/artifacts/<name>.json`)
 - One-off run artifact: `GET /runs/{runId}/artifact?path=.mogplex/artifacts/<name>.json`
