@@ -36,10 +36,10 @@ Never guess `repoId`, `installationId`, `agentId`, or `modelId`. Always start wi
 - `mogplex_list_repos` → returns `id`, `full_name`, `installation_id`, `default_branch`, `root_directory`, `hidden`.
 - `mogplex_list_agents` → returns owned agents and built-in `preset:<NAME>` entries.
 - `mogplex_list_skills` / `mogplex_get_skill` → discover Mogplex library skills (invoke inside run prompts via `$handle`).
-- `mogplex_list_models` → call only when overriding an agent's default model.
+- `mogplex_list_models` → call when inspecting thinking capability (`reasoning: { supported, efforts, defaultEffort }`) or overriding an agent's default model.
 
 ### 2. Start & Track a One-Off Coding Run
-1. Call `mogplex_start_agent_run` with `prompt` (and `repoId`, unless `agentId` already names a repo-bound agent). Optionally pass `harness` (`"mogplex" | "codex" | "claude-code"`), `mode` (`"SAFE" | "AUTO" | "YOLO"`, Codex/Claude Code only; default `"AUTO"`), `delivery` (`"pr" | "branch" | "commit"`), `baseBranch`, `workingBranch`, `createBranch`, and `idempotencyKey`.
+1. Call `mogplex_start_agent_run` with `prompt` (and `repoId`, unless `agentId` already names a repo-bound agent). Optionally pass `harness` (`"mogplex" | "codex" | "claude-code"`), `mode` (`"SAFE" | "AUTO" | "YOLO"`, Codex/Claude Code only; default `"AUTO"`), `delivery` (`"pr" | "branch" | "commit"`), `reasoningEffort` (`"none" | "minimal" | "low" | "medium" | "high" | "xhigh" | null`, defaults to `"medium"` on thinking-capable models), `baseBranch`, `workingBranch`, `createBranch`, and `idempotencyKey`.
 2. Inspect progress with `mogplex_get_run` and `mogplex_get_run_events` (events are returned oldest-first with secrets redacted).
 3. Read structured JSON outputs written under `.mogplex/artifacts/<name>.json` via `mogplex_get_run_artifact`.
 4. Stop an active one-off run with `mogplex_cancel_run` (**not** `mogplex_cancel_automation_run`).

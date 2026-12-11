@@ -1,6 +1,6 @@
 # Mogplex CLI — Commands, Flags, JSON Schemas & Exit Codes
 
-Complete reference for the `mogplex` binary (`v0.4.6`). All flags accept `--flag value` or `--flag=value`. Short-flag grouping (e.g., `-cj`) is not supported.
+Complete reference for the `mogplex` binary (`v0.5.6`). All flags accept `--flag value` or `--flag=value`. Short-flag grouping (e.g., `-cj`) is not supported.
 
 ## 1. Bare Launcher & Local Prompt Mode (`mogplex [flags]`)
 
@@ -14,6 +14,7 @@ Complete reference for the `mogplex` binary (`v0.4.6`). All flags accept `--flag
 | `-c`, `--continue` | — | — | Resume newest saved session started in current `cwd` (mutually exclusive with `--resume`). |
 | `-r`, `--resume` | — | `<sessionId>` | Resume specific saved session ID (mutually exclusive with `--continue`). |
 | `-m`, `--model` | — | `<modelId>` | Override model for this launch (validated offline against disk catalog when fresh). |
+| `--effort` | `--thinking`, `--reasoning-effort` | `<level>` | Override thinking effort (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, or aliases `off`, `instant`, `max`, `default`). Defaults to `medium` on thinking-capable models. |
 | `-p`, `--prompt` | — | `"<task>"` | Run one local prompt headlessly and exit. Use `--prompt=--text` if the prompt starts with a flag name. |
 | `--stdin` | — | *(bool)* | Requires `-p` (else exit `2`). Appends piped stdin to the prompt. |
 | `--json` | — | *(bool)* | Requires `-p` (else exit `2`). Emits a single JSON result object to stdout and suppresses progress lines on stderr. |
@@ -64,7 +65,8 @@ mogplex run --repo <id> [options] [--] <prompt...>
 | Flag | Aliases | Value | Required | Notes |
 | --- | --- | --- | --- | --- |
 | `--repo` | `--repo-id` | `<id>` | Yes | Repository UUID from `mogplex repos list` |
-| `--harness` | — | `codex` \| `claude-code` | No | Agent harness (`-h` is always `--help`, not `--harness`) |
+| `--harness` | — | `codex` \| `claude-code` \| `mogplex` | No | Agent harness (`-h` is always `--help`, not `--harness`) |
+| `--effort` | `--thinking`, `--reasoning-effort` | `<level>` | No | Thinking effort (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`; defaults to `medium` when supported) |
 | `--base-branch` | `--base` | `<branch>` | No | Base branch to branch from |
 | `--branch` | `--working-branch` | `<branch>` | No | Target working branch |
 | `--create-branch` | — | *(bool)* | No | Create the working branch |

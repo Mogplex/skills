@@ -27,7 +27,8 @@ Slash commands execute **only inside the interactive TUI composer** (launched by
 
 | Intent | Command | Notes |
 | --- | --- | --- |
-| Switch model | `/model` | Opens Model Picker drawer |
+| Switch model | `/model` | Opens Model Picker drawer (`[thinking]` tags thinking-capable models; press `e` to cycle effort) |
+| Adjust thinking effort | `/effort [level]` (alias `/thinking`) | Show or set thinking effort (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`; aliases `off`, `instant`, `max`, `default`). Defaults to `medium` when supported and persists `model_reasoning_effort` to `~/.mogplex/config.toml`. |
 | Open permissions picker | `/permissions` | Interactive mode selection |
 | Set permission mode | `/permissions <mode> [global]` | Modes: `regular` (`default`), `yolo` (`bypass-permissions`), `plan` (`plan-only`, session-only — `plan global` rejected), `accept-edits`. Press `Shift+Tab` in composer to cycle Regular, Yolo, Plan. |
 | Open in-app login screen | `/login` | `[Enter]` browser OAuth, `[k]` paste API key, `[q]` quit |
@@ -44,6 +45,7 @@ Slash commands execute **only inside the interactive TUI composer** (launched by
 | "Continue what I was working on here" | `mogplex --continue` from shell, or `/history` in the cockpit |
 | "Follow a CI run" | `mogplex runs events <runId> --follow` |
 | "Switch to Claude Sonnet / GPT" | `/model` in the composer, or launch with `mogplex -m <model-slug>` |
+| "Turn thinking up / down / off" | `/effort high`, `/effort low`, or `/effort none` in the composer (or `mogplex --effort <level>`) |
 | "Approve pending tool calls" | Use the Approval drawer (or `Ctrl+K` Command Palette if hidden) |
 | "Run read-only / don't edit files" | `/permissions plan` |
 | "Run supervised with approval prompts" | `/permissions regular` |

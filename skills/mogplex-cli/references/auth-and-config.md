@@ -54,7 +54,7 @@ All Mogplex-owned files use `0600` (directories `0700`). `<repo-slug>` derives f
 | --- | --- |
 | `<repo>/AGENTS.md`, `AGENTS.override.md`, `~/.mogplex/AGENTS.md` | Durable instructions walked from `.git` root down to `cwd` |
 | `<repo>/agent.json` | Strict JSON: `{ model?, system_prompt_suffix?, disabled_tools?, extra_slash_dirs?, personality? }` |
-| `~/.mogplex/config.toml`, `./.mogplex/config.toml` | Advanced TOML config (`[profiles.*]`, `[mcp_servers.*]`, `[mcp_sync]`, `check_for_update_on_startup`, `[output_harness]`, `[orchestration]`) |
+| `~/.mogplex/config.toml`, `./.mogplex/config.toml` | Advanced TOML config (`model_reasoning_effort` defaulting to `"medium"`, `[profiles.*]`, `[mcp_servers.*]`, `[mcp_sync]`, `check_for_update_on_startup`, `[output_harness]`, `[orchestration]`) |
 | `~/.mogplex/permissions.json` | Global permission mode + `allow`/`ask`/`deny` rules |
 | `~/.mogplex/projects/<repo-slug>/permissions.json` | Per-project permission overrides |
 | `~/.mogplex/projects/<repo-slug>/mcp.local.json` | Per-project local MCP servers (`stdio`/`http`) and `disabled` cloud server names |
@@ -68,7 +68,7 @@ All Mogplex-owned files use `0600` (directories `0700`). `<repo-slug>` derives f
 3. `./.mogplex/config.toml`
 4. Active `[profiles.<name>]` (`MOGPLEX_PROFILE` or `profile` key)
 5. Environment overrides
-6. CLI flags (`--model`) and runtime permission store
+6. CLI flags (`--model`, `--effort`) and runtime permission store (unset local `model_reasoning_effort` inherits the synced account default from **Models → Configuration**, falling back to `"medium"`)
 
 ### Permissions Schema & Resolution Rule
 
