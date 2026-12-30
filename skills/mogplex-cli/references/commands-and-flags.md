@@ -131,18 +131,16 @@ Lists cloud sandboxes.
 **Currently deferred (not implemented):** Validates auth, prints a message pointing to `https://mogplex.com/sandboxes/<id>` on stderr, and exits `1`.
 
 ### `mogplex skills` (`list` | `get` | `create` | `update` | `delete` | `sync`)
-Manages local & Mogplex Cloud skills and syncs the cloud skill catalog into `$MOGPLEX_HOME/skills.remote.json`.
+Manages local & Mogplex Cloud skills and syncs the cloud skill catalog into `$MOGPLEX_HOME/skills.remote.json` (`0600`, written atomically; also synced non-blockingly on CLI startup when authenticated).
 
-| Subcommand | Scope | Purpose |
+| Subcommand | Scope | Usage & Flags |
 | --- | --- | --- |
-| `mogplex skills list` | `read` | List discovered local skills and/or cloud skills (`--query`, `--repo <id>`, `--limit <N>`, `--json`). |
-| `mogplex skills get <slug>` | `read` | Inspect one skill's metadata, full `instructions`, and bundled `files` (`--repo <id>`, `--json`). |
-| `mogplex skills create` | `write` (Full access) | Create a global, team (`--team <id>`), or project (`--repo <id>`) skill in Mogplex Cloud from flags or a local `SKILL.md` directory. |
-| `mogplex skills update <slug\|id>` | `write` (Full access) | Update an owned cloud skill by UUID or catalog slug (or toggle per-project exclusion with `--repo`). |
-| `mogplex skills delete <slug\|id>` | `write` (Full access) | Permanently delete an owned cloud skill by UUID or catalog slug (confirm with the user first). |
-| `mogplex skills sync` | `read` | Pull Mogplex Cloud skills (`exposeThroughMcp: true` / user + team catalog) into `$MOGPLEX_HOME/skills.remote.json` for local discovery and offline progressive disclosure. |
-
-Run `mogplex skills <verb> --help` for the exact flags on your installed CLI version.
+| `mogplex skills list` | `read` | `mogplex skills list [--repo <id>] [--q <query>] [--limit N] [--local] [--cloud] [--json]` — list local and/or cloud skills |
+| `mogplex skills get` | `read` | `mogplex skills get <slug> [--repo <id>] [--json]` — inspect one skill's metadata, full `instructions`, and bundled `files` |
+| `mogplex skills create` | `write` (Full access) | `mogplex skills create --name <name> [--description <desc>] [--instructions <text> \| --file <path>] [--license <str>] [--compatibility <str>] [--allowed-tools <csv>] [--tag <tag>] [--team <teamId>] [--no-agents] [--no-mcp] [--repo <id>] [--json]` — `--file` accepts either a `SKILL.md` file or a skill directory and auto-bundles sibling text files under `references/`, `scripts/`, `assets/`, etc. |
+| `mogplex skills update` | `write` (Full access) | `mogplex skills update <slug-or-id> [--name ...] [--description ...] [--instructions ... \| --file ...] [--license ...] [--compatibility ...] [--allowed-tools ...] [--tag ...] [--team ...] [--expose-agents \| --no-agents] [--expose-mcp \| --no-mcp] [--repo <id>] [--json]` — update an owned cloud skill by UUID or catalog slug |
+| `mogplex skills delete` | `write` (Full access) | `mogplex skills delete <slug-or-id> [--repo <id>] [--json]` — permanently delete an owned cloud skill by UUID or catalog slug (confirm with the user first) |
+| `mogplex skills sync` | `read` | `mogplex skills sync [--repo <id>] [--json]` — pull Mogplex Cloud skills into `$MOGPLEX_HOME/skills.remote.json` for local discovery and offline progressive disclosure |
 
 ### `mogplex wire templates` (`read`)
 Lists the 4 built-in Flow automation templates (`--json` emits NDJSON):

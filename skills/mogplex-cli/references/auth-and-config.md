@@ -39,6 +39,7 @@ env | grep -E '^(MOGPLEX|ANTHROPIC|OPENAI|GOOGLE_GENERATIVE_AI|GROQ|MISTRAL|DEEP
 | `MOGPLEX_PROFILE` | Activate `[profiles.<name>]` from `config.toml` |
 | `MOGPLEX_URL` | Override cloud API origin (default `https://mogplex.com`). Must be `https://*.mogplex.com` (`www.` auto-rewritten to apex), or loopback HTTP only when `MOGPLEX_DEV=1` and `NODE_ENV !== "production"` |
 | `MOGPLEX_MCP_TOOL_LOADING` | `deferred` (load MCP tool schemas on demand) or `eager` (send all schemas every turn); unset = automatic |
+| `MOGPLEX_REMOTE_SKILLS_TIMEOUT_MS` | Timeout in milliseconds for Mogplex Cloud skills sync (default `5000`) |
 | `MOGPLEX_DEBUG=1` | Write verbose stream/tool events to `~/.mogplex/logs/<session-id>.jsonl` |
 | `MOGPLEX_TUI_DIAG=1` | Keep stderr live and show AI SDK warnings in `-p` / `exec` |
 | `MOGPLEX_REDUCED_MOTION` | Reduce TUI animations |
@@ -55,7 +56,7 @@ All Mogplex-owned files use `0600` (directories `0700`). `<repo-slug>` derives f
 | `<repo>/AGENTS.md`, `AGENTS.override.md`, `~/.mogplex/AGENTS.md` | Durable instructions walked from `.git` root down to `cwd` |
 | `<repo>/agent.json` | Strict JSON: `{ model?, system_prompt_suffix?, disabled_tools?, extra_slash_dirs?, personality? }` |
 | `~/.mogplex/config.toml`, `./.mogplex/config.toml` | Advanced TOML config (`model_reasoning_effort`, `[[skills.config]]`, `[profiles.*]`, `[mcp_servers.*]`, `[mcp_sync]`, `check_for_update_on_startup`, `[output_harness]`, `[orchestration]`) |
-| `~/.mogplex/skills.remote.json` | Synced Mogplex Cloud skills cache populated by `mogplex skills sync` / `/skills sync` |
+| `~/.mogplex/skills.remote.json` | Atomic (`0600`) synced Mogplex Cloud skills cache populated on startup when authenticated and via `mogplex skills sync` / `/skills sync` |
 | `~/.mogplex/permissions.json` | Global permission mode + `allow`/`ask`/`deny` rules |
 | `~/.mogplex/projects/<repo-slug>/permissions.json` | Per-project permission overrides |
 | `~/.mogplex/projects/<repo-slug>/mcp.local.json` | Per-project local MCP servers (`stdio`/`http`) and `disabled` cloud server names |
