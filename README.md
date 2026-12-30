@@ -6,9 +6,9 @@ Official [Agent Skills](https://agentskills.io) for teaching AI coding agents (C
 
 | Skill | What it teaches your agent |
 | --- | --- |
-| [`mogplex-cli`](./skills/mogplex-cli/SKILL.md) | Operate the Mogplex CLI headlessly (`mogplex -p`, cloud subcommands `repos`, `run`, `runs`, `sandboxes`, `wire`, exit codes, auth, permissions) and guide users through the interactive cockpit and slash commands. |
-| [`mogplex-mcp`](./skills/mogplex-mcp/SKILL.md) | Connect to and operate the hosted Mogplex MCP server (`https://mogplex.com/api/v1/mogplex/mcp`) across all 32 tools, including safe automation draft → validate → test → publish workflows, one-off runs, sandboxes, and repo env vars. |
-| [`mogplex-api`](./skills/mogplex-api/SKILL.md) | Build integrations against the Mogplex v1 HTTP REST API (`https://mogplex.com/api/v1/mogplex`), SSE run event streams, `.mogplex/artifacts/` downloads, API triggers, and signed Flow & Agent webhooks. |
+| [`mogplex-cli`](./skills/mogplex-cli/SKILL.md) | Operate the Mogplex CLI headlessly (`mogplex -p`, `mogplex exec`, `--skill`, cloud subcommands `repos`, `run`, `runs`, `sandboxes`, `skills`, `wire`, exit codes, auth, permissions), manage local & cloud-synced skills, and guide users through the interactive cockpit and slash commands. |
+| [`mogplex-mcp`](./skills/mogplex-mcp/SKILL.md) | Connect to and operate the hosted Mogplex MCP server (`https://mogplex.com/api/v1/mogplex/mcp`) across all 64 tools, including safe automation draft → validate → test → publish workflows, Port.io `_ai_skill`-aligned skill management, failure diagnostics, one-off runs, sandboxes, project settings, connections, team, and billing. |
+| [`mogplex-api`](./skills/mogplex-api/SKILL.md) | Build integrations against all 58+ routes of the Mogplex v1 HTTP REST API (`https://mogplex.com/api/v1/mogplex`), Port.io `_ai_skill` endpoints, SSE run event streams, `.mogplex/artifacts/` downloads, API triggers, and signed Flow & Agent webhooks. |
 
 Each skill follows the Agent Skills progressive-disclosure layout: a focused `SKILL.md` entry point backed by detailed `references/` documents loaded only when needed.
 
@@ -56,7 +56,7 @@ cp -R /tmp/mogplex-skills/skills/* ~/.claude/skills/
 
 ## Documentation & Support
 
-- **Docs**: [docs.mogplex.com](https://docs.mogplex.com) ([Skills](https://docs.mogplex.com/extend/skills) · [CLI](https://docs.mogplex.com/cli) · [MCP](https://docs.mogplex.com/mcp) · [API Reference](https://docs.mogplex.com/reference/api))
+- **Docs**: [docs.mogplex.com](https://docs.mogplex.com) ([Official Agent Skills](https://docs.mogplex.com/extend/skills) · [CLI](https://docs.mogplex.com/cli) · [MCP](https://docs.mogplex.com/mcp) · [API Reference](https://docs.mogplex.com/reference/api))
 - **Support**: [support@mogplex.com](mailto:support@mogplex.com)
 
 ## License

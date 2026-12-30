@@ -23,7 +23,7 @@ const res = await fetch(
     },
     body: JSON.stringify({
       repoId,
-      input: { releaseTag: "v2.4.0", dryRun: false },
+      input: { release_tag: "v2.4.0", dry_run: false },
     }),
   },
 );
