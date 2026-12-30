@@ -1,10 +1,10 @@
 ---
 name: mogplex-api
-description: Build integrations against the Mogplex v1 HTTP REST API (`https://mogplex.com/api/v1/mogplex`), SSE run event streams, `.mogplex/artifacts/` downloads, API-triggered Flow automations, and signed Flow & Agent webhooks (`/api/webhooks/flows/{id}` and `/api/webhooks/agents/{hookId}`). Use whenever an agent or developer writes code, scripts, curl requests, CI jobs, or webhook handlers calling Mogplex HTTP endpoints.
+description: Build integrations against the Mogplex v1 HTTP REST API (`https://mogplex.com/api/v1/mogplex`), Port.io `_ai_skill` endpoints, SSE run event streams, `.mogplex/artifacts/` downloads, API-triggered Flow automations, and signed Flow & Agent webhooks (`/api/webhooks/flows/{id}` and `/api/webhooks/agents/{hookId}`). Use whenever an agent or developer writes code, scripts, curl requests, CI jobs, or webhook handlers calling Mogplex HTTP endpoints.
 license: MIT
 metadata:
   author: Mogplex
-  version: "1.0.0"
+  version: "2.0.0"
 ---
 
 # Mogplex HTTP API
@@ -76,7 +76,13 @@ curl -N https://mogplex.com/api/v1/mogplex/runs/<runId>/events/stream \
 - Automation run artifact: `GET /automations/{automationId}/runs/{runId}/artifact?path=.mogplex/artifacts/<name>.json`
 - `<name>` must match `[a-zA-Z0-9][a-zA-Z0-9_-]*` (no nested directories, max 1 MiB, `Cache-Control: private, no-store`).
 
-### 3. Trigger an API-Started Automation
+### 3. Manage Skills (Port.io `_ai_skill`-Aligned)
+- `GET /skills?q=&repoId=&limit=` lists catalog summaries (`id`, `slug`, `name`, `description`, `files` keys, `license`, `compatibility`, `allowedTools`, `metadata`, `exposeThroughAgents`, `exposeThroughMcp`, `teamId`, `tags`, `source`, `filePath?`) filtered by `exposeThroughMcp: true`.
+- `GET /skills/{slug}?repoId=` returns full `instructions` (plus backward-compatible `content` alias) and the full `files` map (`Record<string, string>`).
+- `POST /skills` creates a global, team (`teamId`), or project (`repoId`) skill accepting `instructions` (or `content`) plus optional `files`, `license`, `compatibility`, `allowedTools`, `metadata`, `exposeThroughAgents`, `exposeThroughMcp`, `tags`, `type`, `model`.
+- `PUT` / `DELETE /skills/{slugOrId}` accept **either a DB UUID or a catalog `slug`**. Checked-in `repo_file` skills (`.agents/skills/` or `.claude/skills/`) are read-only and return `400 BAD_REQUEST` on writes/deletes.
+
+### 4. Trigger an API-Started Automation
 ```bash
 curl -sS -X POST https://mogplex.com/api/v1/mogplex/automations/<automationId>/trigger \
   -H "Authorization: Bearer $MOGPLEX_API_KEY" \
@@ -86,7 +92,7 @@ curl -sS -X POST https://mogplex.com/api/v1/mogplex/automations/<automationId>/t
 ```
 Returns `202` with `{ "ok": true, "data": { "run": { "jobRunId", "status", "outcome", "replayed", "started", "reason", "runtime", ... } } }`.
 
-### 4. Signed Webhooks (Two Distinct Formats!)
+### 5. Signed Webhooks (Two Distinct Formats!)
 Mogplex exposes two HMAC-SHA256 webhook ingress surfaces (`whsec_...` secrets, max body 1 MB) with **different signing formulas**:
 - **Flow webhook (`POST https://mogplex.com/api/webhooks/flows/{id}`):**
   - Headers: `x-mogplex-delivery` + `x-mogplex-signature: sha256=<HMAC-SHA256(secret, rawBody)>`
@@ -102,6 +108,6 @@ Mogplex exposes two HMAC-SHA256 webhook ingress surfaces (`whsec_...` secrets, m
 ## Detailed References
 
 Load these files on demand for full route specs, webhook code, and error handling:
-- [Complete v1 Endpoint Reference (All 35 Routes)](references/endpoints.md)
+- [Complete v1 Endpoint Reference (All 58+ Routes)](references/endpoints.md)
 - [API Triggers & Signed Flow / Agent Webhooks](references/webhooks-and-triggers.md)
 - [Error Codes, Rate Limits, Idempotency & SSE Recovery](references/errors-and-limits.md)

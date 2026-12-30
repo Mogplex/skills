@@ -1,13 +1,14 @@
 # Mogplex CLI — Commands, Flags, JSON Schemas & Exit Codes
 
-Complete reference for the `mogplex` binary (`v0.5.6`). All flags accept `--flag value` or `--flag=value`. Short-flag grouping (e.g., `-cj`) is not supported.
+Complete reference for the `mogplex` binary (`v0.5.7+`). All flags accept `--flag value` or `--flag=value`. Short-flag grouping (e.g., `-cj`) is not supported.
 
-## 1. Bare Launcher & Local Prompt Mode (`mogplex [flags]`)
+## 1. Bare Launcher, `mogplex exec`, & Local Prompt Mode (`mogplex [flags]` / `mogplex exec [flags] "<task>"`)
 
 | Flag / Word | Alias | Value | Behavior |
 | --- | --- | --- | --- |
-| *(no args)* | — | — | Start interactive TUI cockpit |
-| `-h`, `--help` | `mogplex help` | `[cmd] [verb]` | Print top-level or subcommand help and exit `0` |
+| *(no args)* | — | — | Start interactive TUI cockpit (requires TTY unless `MOGPLEX_TUI_INTERACTIVE=1`) |
+| `mogplex exec` | — | `[flags] [--] [prompt...]` | Run one local prompt headlessly without the TUI. Accepts positional prompt words, `-p`, or piped stdin; when stdin is piped alongside a positional prompt, stdin is attached automatically. |
+| `-h`, `--help` | `mogplex help` | `[cmd] [verb]` | Print top-level, `exec`, or subcommand help and exit `0` |
 | `-V`, `--version` | `mogplex version` | — | Print `mogplex <version>` and exit `0` |
 | `--update` | — | — | Self-update via installer (`https://install.mogplex.com`). Must be passed alone (combining with other flags exits `2`). |
 | `--logout` | — | — | Clear stored `providers.mogplex` token in `$MOGPLEX_HOME/auth.json` before launching TUI or `-p` (does not unset `MOGPLEX_API_KEY`). |
@@ -15,9 +16,23 @@ Complete reference for the `mogplex` binary (`v0.5.6`). All flags accept `--flag
 | `-r`, `--resume` | — | `<sessionId>` | Resume specific saved session ID (mutually exclusive with `--continue`). |
 | `-m`, `--model` | — | `<modelId>` | Override model for this launch (validated offline against disk catalog when fresh). |
 | `--effort` | `--thinking`, `--reasoning-effort` | `<level>` | *(CLI v0.5.6+)* Override thinking effort (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, or value aliases `off` → `none`, `instant` → `minimal`, `max` → `xhigh`, `default` → `medium`). Invalid values exit `2`. Inherits `config.toml` / account default (falls back to `medium`); silently ignored on models without thinking controls. |
-| `-p`, `--prompt` | — | `"<task>"` | Run one local prompt headlessly and exit. Use `--prompt=--text` if the prompt starts with a flag name. |
-| `--stdin` | — | *(bool)* | Requires `-p` (else exit `2`). Appends piped stdin to the prompt. |
-| `--json` | — | *(bool)* | Requires `-p` (else exit `2`). Emits a single JSON result object to stdout and suppresses progress lines on stderr. |
+| `--skill` | — | `<slug>` *(repeatable / csv)* | Activate one or more discovered local or cloud-synced skills for this session or headless run. |
+| `-p`, `--prompt` | — | `[task]` | Run one local prompt headlessly and exit. Reads piped stdin automatically when `<task>` is omitted (`echo "..." \| mogplex -p`). Use `--prompt=--text` if the prompt starts with a flag name. |
+| `-g`, `--goal` | `mogplex /goal` | `[objective]` | Run an autonomous goal headlessly with self-verification until done (use `--goal=<objective>` with other flags, or `mogplex exec --goal "<objective>"`; pair with `--max-budget-usd` or `--max-turns`). |
+| `--stdin` | — | *(bool)* | Requires `-p` / `exec` (else exit `2`). Appends piped stdin to an inline prompt (automatically enabled when `-p` omits `<task>` on piped stdin or when `exec` receives piped stdin). |
+| `--output-format` | — | `text` \| `json` \| `stream-json` | Requires `-p` / `exec`. Plain text (default), single JSON summary object, or live NDJSON event stream. |
+| `--json` | — | *(bool)* | Requires `-p` / `exec`. Shorthand for `--output-format json`. Emits a single JSON result object to stdout and suppresses progress lines on stderr. Cannot combine with a non-`json` `--output-format`. |
+| `--permission-mode` | — | `regular` \| `yolo` \| `plan` \| `accept-edits` | In-memory permission mode for this launch (TUI or headless) without editing `permissions.json`. Also accepts `default`, `bypass`, `bypass-permissions`, `plan-only`. |
+| `--yolo` | `--dangerously-skip-permissions` | *(bool)* | Shorthand for `--permission-mode yolo`. |
+| `--allowed-tools` | — | `<csv>` | Extra comma-separated in-memory allow rules (repeatable). |
+| `--disallowed-tools` | — | `<csv>` | Comma-separated in-memory deny rules (repeatable). |
+| `-C`, `--cwd` | — | `<dir>` | Working directory for this invocation (TUI or headless). |
+| `--worktree` | — | `[=<name>]` | Requires `-p` / `exec`. Run in a temporary git worktree off `HEAD`. In `mogplex exec`, pass `--worktree=<name>` for an explicit name so positional prompt words are not consumed. |
+| `--max-turns` | — | `<n>` | Requires `-p` / `exec`. Cancel run if model turns exceed positive integer `n`. |
+| `--max-budget-usd` | — | `<amount>` | Requires `-p` / `exec`. Cancel run if USD cost exceeds positive number `amount`. |
+| `--system-prompt` | — | `<text>` | Requires `-p` / `exec`. System instructions for this run. |
+| `--append-system-prompt` | — | `<text>` | Requires `-p` / `exec`. Additional system instructions appended for this run. |
+| `--no-session-persistence` | — | *(bool)* | Keep session archive in memory only (do not write to disk). |
 
 ### `mogplex -p --json` Output Schema
 
@@ -65,8 +80,9 @@ mogplex run --repo <id> [options] [--] <prompt...>
 | Flag | Aliases | Value | Required | Notes |
 | --- | --- | --- | --- | --- |
 | `--repo` | `--repo-id` | `<id>` | Yes | Repository UUID from `mogplex repos list` |
-| `--harness` | — | `codex` \| `claude-code` \| `mogplex` | No | Agent harness (`-h` is always `--help`, not `--harness`) |
+| `--harness` | — | `codex` \| `claude-code` | No | Cloud CLI agent harness (`-h` is always `--help`, not `--harness`) |
 | `--effort` | `--thinking`, `--reasoning-effort` | `<level>` | No | *(CLI v0.5.6+)* Thinking effort (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, or aliases `off` → `none`, `instant` → `minimal`, `max` → `xhigh`, `default` → `medium`). Invalid values exit `2`; omitted inherits agent → account default → `medium`; ignored on models without thinking controls. |
+| `--skill` | — | `<slug>` *(repeatable)* | No | Prepends `$<slug>` mention(s) to the prompt so the cloud run invokes the skill(s) automatically (deduplicated if already in prompt). |
 | `--base-branch` | `--base` | `<branch>` | No | Base branch to branch from |
 | `--branch` | `--working-branch` | `<branch>` | No | Target working branch |
 | `--create-branch` | — | *(bool)* | No | Create the working branch |
@@ -89,12 +105,12 @@ Lists or follows a run's sanitized event stream.
 
 | Flag | Alias | Value | Notes |
 | --- | --- | --- | --- |
-| `-f`, `--follow` | — | *(bool)* | Stream until terminal status (`success`, `failed`, `cancelled`) |
+| `-f`, `--follow` | — | *(bool)* | Stream live over SSE until terminal status (`success`, `failed`, `cancelled`). Exits `0` on `success`, `1` on `failed` / `cancelled`. |
 | `--limit` | — | `<N>` | Positive integer |
 | `--timeout` | — | `<seconds>` | Positive integer; default `1800` (30 min). Applies to `--follow`. On timeout, exits `1` while run continues server-side. |
 | `--json` | — | *(bool)* | NDJSON: one event object per line; with `--follow`, final line is `{"runId":"...","status":"<terminal>"}` |
 
-**Warning:** Exits `0` for all terminal statuses, including `failed` and `cancelled`. Always verify `.status == "success"`.
+**Exit behavior:** `runs events --follow` streams over SSE (`GET /runs/{runId}/events/stream`) and exits `0` only on `success`. Terminal `failed` or `cancelled` runs exit `1`.
 
 ### `mogplex runs cancel <id>` (`write`)
 Requests cancellation of a run (idempotent).
@@ -113,6 +129,20 @@ Lists cloud sandboxes.
 
 ### `mogplex sandboxes stop <id>`
 **Currently deferred (not implemented):** Validates auth, prints a message pointing to `https://mogplex.com/sandboxes/<id>` on stderr, and exits `1`.
+
+### `mogplex skills` (`list` | `get` | `create` | `update` | `delete` | `sync`)
+Manages local & Mogplex Cloud skills and syncs the cloud skill catalog into `$MOGPLEX_HOME/skills.remote.json`.
+
+| Subcommand | Scope | Purpose |
+| --- | --- | --- |
+| `mogplex skills list` | `read` | List discovered local skills and/or cloud skills (`--query`, `--repo <id>`, `--limit <N>`, `--json`). |
+| `mogplex skills get <slug>` | `read` | Inspect one skill's metadata, full `instructions`, and bundled `files` (`--repo <id>`, `--json`). |
+| `mogplex skills create` | `write` (Full access) | Create a global, team (`--team <id>`), or project (`--repo <id>`) skill in Mogplex Cloud from flags or a local `SKILL.md` directory. |
+| `mogplex skills update <slug\|id>` | `write` (Full access) | Update an owned cloud skill by UUID or catalog slug (or toggle per-project exclusion with `--repo`). |
+| `mogplex skills delete <slug\|id>` | `write` (Full access) | Permanently delete an owned cloud skill by UUID or catalog slug (confirm with the user first). |
+| `mogplex skills sync` | `read` | Pull Mogplex Cloud skills (`exposeThroughMcp: true` / user + team catalog) into `$MOGPLEX_HOME/skills.remote.json` for local discovery and offline progressive disclosure. |
+
+Run `mogplex skills <verb> --help` for the exact flags on your installed CLI version.
 
 ### `mogplex wire templates` (`read`)
 Lists the 4 built-in Flow automation templates (`--json` emits NDJSON):
@@ -148,11 +178,11 @@ Lists existing Flow automations.
 
 | Code | Surface | Meaning |
 | --- | --- | --- |
-| `0` | All | Success (note: `runs events --follow` returns `0` even if run `failed` or `cancelled`) |
-| `1` | All | Runtime error, failed/cancelled `-p` run, missing auth in `-p`, `--follow` timeout, or deferred `sandboxes stop` |
+| `0` | All | Success (for `runs events --follow`, only when the run reaches `success`) |
+| `1` | All | Runtime error, failed/cancelled `-p`/`exec` or `runs events --follow` run, missing auth in `-p`/`exec`, `--follow` timeout, or deferred `sandboxes stop` |
 | `2` | All | Usage/argument parse error, unknown subcommand/flag, unknown `--model`, invalid `--effort` level, `--publish` without `--agent` |
 | `64` | Cloud | Unauthorized (missing credential or HTTP 401) |
 | `65` | Cloud | Forbidden (HTTP 403 — missing PAT scope or Automations-only restriction) |
 | `69` | Cloud | Service unavailable (HTTP 503) |
 | `75` | Cloud | Rate limited (HTTP 429 — safe to retry with backoff) |
-| `128+N` | `-p` | Terminated by signal (`129` SIGHUP, `130` SIGINT, `143` SIGTERM) |
+| `128+N` | `-p`/`exec` | Terminated by signal (`129` SIGHUP, `130` SIGINT, `143` SIGTERM) |
