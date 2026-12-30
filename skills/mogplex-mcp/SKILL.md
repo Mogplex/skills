@@ -69,7 +69,7 @@ Always follow this exact sequence when creating or editing Flow automations:
 
 ### 6. Manage Models, Configurations (Agents, Skills, Rules), Connections, Team & Billing
 - **Models:** Toggle catalog models with `mogplex_enable_model` and update primary or per-surface defaults (`chat`, `slack`, `cli`, `control`, `agents`) with `mogplex_set_default_model`.
-- **Skills (Port.io `_ai_skill`-aligned):**
+- **Skills (Agent Skills data model):**
   - Read with `mogplex_list_skills` (summaries with `id`, `slug`, `files` keys, `license`, `compatibility`, `allowedTools`, `metadata`, `exposeThroughAgents`, `exposeThroughMcp`, `teamId`, `source`, `filePath`) and `mogplex_get_skill` (full `instructions`, `content` alias, and `files` map). Only skills with `exposeThroughMcp: true` appear in reads.
   - Create/update/delete with `mogplex_create_skill`, `mogplex_update_skill`, and `mogplex_delete_skill`. Writes accept `instructions` (or alias `content`), bundled supporting `files` (safe relative POSIX paths like `references/api.md`), `license`, `compatibility`, `allowedTools`, `metadata`, `exposeThroughAgents`, `exposeThroughMcp`, `teamId` (team-shared), and `repoId` (project-specific override).
   - `mogplex_update_skill` and `mogplex_delete_skill` accept **either a DB UUID or a catalog `slug`** in `skillId` (pass `repoId` when targeting a project skill or toggling `excluded`). Checked-in `repo_file` skills (`.agents/skills/` or `.claude/skills/`) are read-only and return `400 BAD_REQUEST` on write/delete.

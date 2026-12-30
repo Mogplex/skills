@@ -1,6 +1,6 @@
 ---
 name: mogplex-api
-description: Build integrations against the Mogplex v1 HTTP REST API (`https://mogplex.com/api/v1/mogplex`), Port.io `_ai_skill` endpoints, SSE run event streams, `.mogplex/artifacts/` downloads, API-triggered Flow automations, and signed Flow & Agent webhooks (`/api/webhooks/flows/{id}` and `/api/webhooks/agents/{hookId}`). Use whenever an agent or developer writes code, scripts, curl requests, CI jobs, or webhook handlers calling Mogplex HTTP endpoints.
+description: Build integrations against the Mogplex v1 HTTP REST API (`https://mogplex.com/api/v1/mogplex`), structured skills endpoints, SSE run event streams, `.mogplex/artifacts/` downloads, API-triggered Flow automations, and signed Flow & Agent webhooks (`/api/webhooks/flows/{id}` and `/api/webhooks/agents/{hookId}`). Use whenever an agent or developer writes code, scripts, curl requests, CI jobs, or webhook handlers calling Mogplex HTTP endpoints.
 license: MIT
 metadata:
   author: Mogplex
@@ -76,7 +76,7 @@ curl -N https://mogplex.com/api/v1/mogplex/runs/<runId>/events/stream \
 - Automation run artifact: `GET /automations/{automationId}/runs/{runId}/artifact?path=.mogplex/artifacts/<name>.json`
 - `<name>` must match `[a-zA-Z0-9][a-zA-Z0-9_-]*` (no nested directories, max 1 MiB, `Cache-Control: private, no-store`).
 
-### 3. Manage Skills (Port.io `_ai_skill`-Aligned)
+### 3. Manage Skills (Agent Skills Data Model)
 - `GET /skills?q=&repoId=&limit=` lists catalog summaries (`id`, `slug`, `name`, `description`, `files` keys, `license`, `compatibility`, `allowedTools`, `metadata`, `exposeThroughAgents`, `exposeThroughMcp`, `teamId`, `tags`, `source`, `filePath?`) filtered by `exposeThroughMcp: true`.
 - `GET /skills/{slug}?repoId=` returns full `instructions` (plus backward-compatible `content` alias) and the full `files` map (`Record<string, string>`).
 - `POST /skills` creates a global, team (`teamId`), or project (`repoId`) skill accepting `instructions` (or `content`) plus optional `files`, `license`, `compatibility`, `allowedTools`, `metadata`, `exposeThroughAgents`, `exposeThroughMcp`, `tags`, `type`, `model`.

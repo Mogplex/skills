@@ -7,8 +7,8 @@ Official [Agent Skills](https://agentskills.io) for teaching AI coding agents (C
 | Skill | What it teaches your agent |
 | --- | --- |
 | [`mogplex-cli`](./skills/mogplex-cli/SKILL.md) | Operate the Mogplex CLI headlessly (`mogplex -p`, `mogplex exec`, `--skill`, cloud subcommands `repos`, `run`, `runs`, `sandboxes`, `skills`, `wire`, exit codes, auth, permissions), manage local & cloud-synced skills, and guide users through the interactive cockpit and slash commands. |
-| [`mogplex-mcp`](./skills/mogplex-mcp/SKILL.md) | Connect to and operate the hosted Mogplex MCP server (`https://mogplex.com/api/v1/mogplex/mcp`) across all 64 tools, including safe automation draft → validate → test → publish workflows, Port.io `_ai_skill`-aligned skill management, failure diagnostics, one-off runs, sandboxes, project settings, connections, team, and billing. |
-| [`mogplex-api`](./skills/mogplex-api/SKILL.md) | Build integrations against all 58+ routes of the Mogplex v1 HTTP REST API (`https://mogplex.com/api/v1/mogplex`), Port.io `_ai_skill` endpoints, SSE run event streams, `.mogplex/artifacts/` downloads, API triggers, and signed Flow & Agent webhooks. |
+| [`mogplex-mcp`](./skills/mogplex-mcp/SKILL.md) | Connect to and operate the hosted Mogplex MCP server (`https://mogplex.com/api/v1/mogplex/mcp`) across all 64 tools, including safe automation draft → validate → test → publish workflows, structured Agent Skills management, failure diagnostics, one-off runs, sandboxes, project settings, connections, team, and billing. |
+| [`mogplex-api`](./skills/mogplex-api/SKILL.md) | Build integrations against all 58+ routes of the Mogplex v1 HTTP REST API (`https://mogplex.com/api/v1/mogplex`), structured skills endpoints, SSE run event streams, `.mogplex/artifacts/` downloads, API triggers, and signed Flow & Agent webhooks. |
 
 Each skill follows the Agent Skills progressive-disclosure layout: a focused `SKILL.md` entry point backed by detailed `references/` documents loaded only when needed.
 

@@ -40,7 +40,7 @@ Envelope: `{ "ok": true, "data": ... }` (except `GET /runs/{runId}/events/stream
 | `PUT` | `/models/enabled` | `write` | Full | `200` | `{ modelId, enabled, teamId? }` | Updated model enabled state |
 | `PUT` | `/models/default` | `write` | Full | `200` | `{ modelId, surfaces?: ("chat"\|"slack"\|"cli"\|"control"\|"agents")[], teamId? }` | Updated primary or per-surface default model |
 
-**Skills (`_ai_skill`) field notes:**
+**Skills data model field notes:**
 - `source` is `"repo"` (project DB override), `"repo_file"` (checked-in `.agents/skills/*/SKILL.md` or `.claude/skills/*/SKILL.md` when `repoId` is passed), `"library"` (personal), or `"team"` (`teamId` set).
 - `description` max 1,024 chars; `compatibility` max 500 chars; `license` max 200 chars; `name` max 200 chars; `type` is `"runbook"` (default), `"tool"`, `"prompt"`, or `"workflow"`.
 - `exposeThroughAgents` (default `true`) controls Mogplex agent visibility; `exposeThroughMcp` (default `true`) controls visibility on `GET /skills` and `GET /skills/{slug}` (and `mogplex_list_skills` / `mogplex_get_skill`).
