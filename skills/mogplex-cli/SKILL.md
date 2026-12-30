@@ -95,7 +95,7 @@ Critical cloud subcommand gotchas:
 
 ## Workflow 3: Local & Cloud-Synced Skills Inside Mogplex CLI
 
-The CLI implements `agentskills.io` + Port.io `_ai_skill` **progressive disclosure**:
+The CLI implements the `agentskills.io` Agent Skills data model with **progressive disclosure**:
 - **Discovery paths (highest → lowest precedence):**
   1. Repo (deeper subdir closer to `cwd` wins over project root): `.mogplex/skills`, `.agents/skills`, `.claude/skills`, `.codex/skills`
   2. User: `$MOGPLEX_HOME/skills`, `~/.agents/skills`, `~/.claude/skills`
